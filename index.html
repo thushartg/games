@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#27477f">
+<title>Sharadi and Pole</title>
+<meta name="description" content="Snakes and Ladders, with Sharadi for the snakes and poles for the ladders.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sharadi and Pole">
+<meta property="og:description" content="Climb the poles. Watch out for Sharadi.">
+<meta property="og:url" content="https://thushartg.github.io/sharadi-and-pole/">
+<meta property="og:image" content="https://thushartg.github.io/sharadi-and-pole/assets/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/sharadi.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game" data-view="setup">
+  <h1 class="title" aria-label="Sharadi and Pole"><span aria-hidden="true">Sharadi</span> <span aria-hidden="true">and Po<i class="title-pole">l</i>e</span></h1>
+
+  <div class="board">
+    <svg id="board" viewBox="0 0 1000 1000" role="img" aria-labelledby="board-desc">
+      <desc id="board-desc"></desc>
+      <defs id="defs"></defs>
+      <g id="cells"></g>
+      <g id="poles"></g>
+      <g id="bodies"></g>
+      <g id="heads"></g>
+      <g id="tokens"></g>
+      <g id="burst"></g>
+    </svg>
+  </div>
+
+  <form class="setup" id="setup">
+    <p class="rules">Climb a pole when you land at its foot. Land on Sharadi and you slide down the tail. Roll a 6 to go again. Land on 100 exactly to win.</p>
+    <fieldset class="picker">
+      <legend>Who’s playing?</legend>
+      <label><input type="radio" name="players" value="1" checked><span>Me and the computer</span></label>
+      <label><input type="radio" name="players" value="2"><span>2 players</span></label>
+      <label><input type="radio" name="players" value="3"><span>3 players</span></label>
+      <label><input type="radio" name="players" value="4"><span>4 players</span></label>
+    </fieldset>
+    <div class="setup-actions">
+      <button class="primary" type="submit">Start game</button>
+      <button class="quiet" type="button" id="resume" hidden>Keep playing</button>
+    </div>
+  </form>
+
+  <section class="play" aria-label="Game controls">
+    <div class="turn">
+      <button class="die" id="die" type="button" aria-label="Roll the die">
+        <span class="cube" id="cube" aria-hidden="true"></span>
+      </button>
+      <div class="status" role="status" aria-live="polite">
+        <p class="status-main" id="status-main"></p>
+        <p class="status-sub" id="status-sub"></p>
+      </div>
+    </div>
+    <ol class="players" id="players"></ol>
+    <div class="play-actions">
+      <button class="primary" type="button" id="again" hidden>Play again</button>
+      <button class="quiet" type="button" id="new-game">New game</button>
+      <button class="quiet" type="button" id="sound">Sound on</button>
+    </div>
+  </section>
+</main>
+<script src="game.js"></script>
+</body>
+</html>
