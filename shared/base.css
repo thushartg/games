@@ -1,0 +1,267 @@
+/* The look every game shares. Each game can set its own colours on :root. */
+:root {
+  --page: #27477f;
+  --page-deep: #1c3768;
+  --text: #fff;
+  --soft: #c5d3ee;
+  --accent: #ffc21f;
+  --accent-hover: #ffd152;
+  --on-accent: #211f47;
+
+  --tile: #f1f4fb;
+  --tile-alt: #dfe7f5;
+  --ink: #211f47;
+  --number: #4a5f8c;
+  --band: #3d3b7c;
+  --pole: #ffc21f;
+  --pole-shade: #d98e00;
+
+  --board: min(calc(100dvh - 88px), calc(100vw - 460px));
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font: 400 17px/1.45 Gabarito, ui-rounded, system-ui, sans-serif;
+}
+button, input { font: inherit; color: inherit; }
+button, a, label, .board { touch-action: manipulation; } /* so quick taps don't zoom the page */
+p, h1, ol, dl, dd, fieldset { margin: 0; padding: 0; border: 0; }
+ol { list-style: none; }
+[hidden] { display: none !important; }
+
+.game {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: 300px var(--board);
+  grid-template-rows: min-content auto;
+  grid-template-areas: "title board" "panel board";
+  column-gap: clamp(40px, 6vw, 88px);
+  justify-content: center;
+  align-content: center;
+}
+
+.title {
+  grid-area: title;
+  align-self: start;
+  font-size: 68px;
+  font-weight: 700;
+  line-height: .94;
+  letter-spacing: -.025em;
+}
+.title > span { display: block; white-space: nowrap; }
+
+/* An "l" drawn as a pole. */
+.title-pole { position: relative; font-style: normal; color: transparent; }
+.title-pole::before,
+.title-pole::after { content: ""; position: absolute; left: 50%; translate: -50% 0; background: var(--pole); }
+.title-pole::before { width: .15em; top: .16em; bottom: .19em; border-radius: .08em; }
+.title-pole::after { width: .25em; height: .25em; top: .06em; border-radius: 50%; }
+
+/* ---------- Board ---------- */
+
+.board { grid-area: board; width: var(--board); aspect-ratio: 1; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.board svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.tile { fill: var(--tile); }
+.tile-alt { fill: var(--tile-alt); }
+.cell-num { font-size: 21px; font-weight: 500; fill: var(--number); }
+.cell-last { fill: var(--pole); }
+.cell-last-num { font-size: 40px; font-weight: 700; fill: var(--ink); text-anchor: middle; }
+
+.token circle { stroke: #fff; stroke-width: 5; }
+.token text { font-weight: 700; fill: #fff; text-anchor: middle; }
+.token.active circle { stroke: var(--ink); }
+.person-body { stroke: #fff; stroke-width: 5; transition: fill .15s; }
+
+.die-side { fill: #fff; }
+.die-pip, .die-secret { fill: var(--ink); }
+.die-secret { font-size: 60px; font-weight: 700; text-anchor: middle; }
+
+.sharadi-skin { fill: var(--ink); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+.sharadi-bands { fill: none; stroke: var(--band); stroke-width: 60; stroke-dasharray: 9 25; }
+.face { transform-box: fill-box; transform-origin: 50% 85%; animation: sway 3.6s ease-in-out infinite alternate; }
+.face.bite { animation: bite .62s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+@keyframes bite {
+  0% { transform: none; }
+  45% { transform: scale(1.65) rotate(-9deg); }
+  100% { transform: none; }
+}
+
+/* Games you play by swiping take swipes from anywhere on the screen. */
+.swipes[data-view="play"] { touch-action: none; user-select: none; -webkit-user-select: none; }
+
+/* ---------- Panels ---------- */
+
+.setup, .play { grid-area: panel; align-self: end; }
+[data-view="setup"] .play, [data-view="play"] .setup { display: none; }
+
+.rules { color: var(--soft); margin-bottom: 28px; }
+.rules + .rules { margin-top: -16px; }
+
+.picker legend { font-size: 20px; font-weight: 600; padding: 0; margin-bottom: 8px; }
+.picker label { position: relative; display: block; cursor: pointer; }
+.picker input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.picker span { display: block; padding: 10px 16px; margin-inline: -16px; border-radius: 12px; color: var(--soft); }
+.picker label:hover span { color: var(--text); }
+.picker input:checked + span { background: var(--page-deep); color: var(--text); font-weight: 600; }
+
+.levels { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-inline: -10px; }
+.levels button {
+  position: relative; height: 48px; padding: 0; border: 0; border-radius: 12px; cursor: pointer;
+  background: none; color: var(--soft); font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.levels button:hover { color: var(--text); }
+.levels button[aria-current] { background: var(--page-deep); color: var(--text); }
+.levels .done::after {
+  content: ""; position: absolute; left: 50%; bottom: 6px; translate: -50% 0;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+}
+
+.status { min-height: 92px; }
+.status-main { font-size: 29px; font-weight: 700; line-height: 1.15; text-wrap: balance; }
+.status-sub { margin-top: 6px; color: var(--soft); min-height: 1.45em; text-wrap: pretty; }
+
+.facts { margin-top: 18px; }
+.facts div { display: flex; justify-content: space-between; gap: 16px; padding: 5px 0; }
+.facts dt { color: var(--soft); }
+.facts dd { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.players { margin-top: 20px; }
+.players li { display: flex; align-items: center; gap: 12px; padding: 9px 16px; margin-inline: -16px; border-radius: 12px; color: var(--soft); }
+.players li[aria-current] { background: var(--page-deep); color: var(--text); font-weight: 600; }
+.chip { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 2px solid #fff; display: grid; place-items: center; color: #fff; font-size: 14px; font-weight: 700; line-height: 1; }
+.square { margin-left: auto; font-variant-numeric: tabular-nums; }
+
+/* Buttons that stay pressed, for choosing what to do. */
+.choices { display: flex; flex-direction: column; gap: 2px; margin-top: 16px; }
+.choices button {
+  border: 0; cursor: pointer; text-align: left; padding: 9px 16px; margin-inline: -16px; border-radius: 12px;
+  background: none; color: var(--soft);
+}
+.choices button:hover { color: var(--text); }
+.choices button[aria-pressed="true"] { background: var(--page-deep); color: var(--text); font-weight: 600; }
+
+/* ---------- Buttons ---------- */
+
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 16px; margin-top: 24px; }
+.play .actions { margin-top: 16px; }
+.primary, .second {
+  border: 0; border-radius: 14px; cursor: pointer; line-height: 1.3;
+}
+.primary { padding: 14px 26px; background: var(--accent); color: var(--on-accent); font-size: 19px; font-weight: 700; }
+.primary:hover { background: var(--accent-hover); }
+.second { padding: 12px 20px; background: var(--page-deep); font-weight: 600; }
+.primary:active, .second:active { transform: translateY(1px); }
+.primary:disabled, .second:disabled { opacity: .45; cursor: default; }
+.quiet { display: inline-block; border: 0; padding: 8px 6px; margin-inline: -6px; background: none; color: var(--soft); text-decoration: none; cursor: pointer; }
+.quiet:hover { color: var(--text); }
+.icon-button { padding: 8px; margin-inline: -8px; }
+.icon { display: block; width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.icon-solid { fill: currentColor; }
+
+/* When the panel is longer than the screen, the main buttons stay in reach. */
+.setup .actions, .actions.stay {
+  position: sticky; bottom: 0; margin: 14px -14px 0; padding: 8px 14px; background: var(--page);
+}
+/* A soft edge, so it's clear there's more behind them. */
+.setup .actions::before, .actions.stay::before {
+  content: ""; position: absolute; inset: auto 0 100%; height: 10px; pointer-events: none;
+  background: linear-gradient(to top, var(--page), transparent);
+}
+.play .actions.stay { margin-top: 10px; }
+.play .stay + .actions { margin-top: 2px; }
+
+:focus-visible, .picker input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 14px; }
+
+/* ---------- Phones, and any window taller than it is wide ---------- */
+
+@media (max-aspect-ratio: 1/1), (max-width: 760px) and (min-height: 480px) {
+  :root { --board: min(calc(100vw - 28px), 52svh); }
+  .game {
+    grid-template-columns: max(var(--board), min(100vw - 28px, 420px));
+    grid-template-rows: auto auto auto;
+    grid-template-areas: "title" "board" "panel";
+    row-gap: 16px;
+    align-content: start;
+    padding: 16px 0 max(16px, env(safe-area-inset-bottom));
+  }
+  .title { font-size: 32px; }
+  .title > span { display: inline; }
+  .board { justify-self: center; }
+  .cell-num { font-size: 27px; }
+  .setup, .play { align-self: start; }
+  .rules { margin-bottom: 18px; }
+  .rules + .rules { margin-top: -8px; }
+  .picker { display: flex; flex-wrap: wrap; gap: 4px; }
+  .picker span { margin: 0; padding: 9px 14px; }
+  .setup .actions, .play .actions, .play .actions.stay { margin-top: 10px; }
+  .status { min-height: 62px; }
+  .status-main { font-size: 24px; }
+  .facts { margin-top: 10px; }
+  [data-view="play"] .play { display: flex; flex-direction: column; }
+  .play .actions { order: 1; }
+  .play .players { order: 2; }
+  .choices { flex-direction: row; flex-wrap: wrap; gap: 4px; margin-top: 10px; }
+  .choices button { margin: 0; padding: 9px 13px; }
+  .players { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 10px; }
+  .players li { margin: 0; padding: 8px 12px; }
+}
+
+/* A phone's start screen only gets a strip of the board, which leaves room for the choices under it. */
+@media (max-aspect-ratio: 1/1) and (max-height: 900px) {
+  [data-view="setup"] .board { width: 100%; height: clamp(110px, 26svh, 230px); aspect-ratio: auto; overflow: hidden; }
+  [data-view="setup"] .board svg { height: auto; aspect-ratio: 1; margin-top: var(--peek, 0); touch-action: auto !important; }
+}
+
+/* The smallest phones. */
+@media (max-aspect-ratio: 1/1) and (max-height: 600px) {
+  :root { --board: min(calc(100vw - 28px), 48svh); }
+  .game { row-gap: 10px; padding-top: 10px; }
+  .title { font-size: 27px; }
+  .status { min-height: 56px; }
+  .status-main { font-size: 22px; }
+  .status-sub { margin-top: 3px; }
+}
+
+/* ---------- Short, wide windows ---------- */
+
+@media (max-height: 720px) and (min-width: 761px) and (min-aspect-ratio: 1/1), (max-height: 479px) and (min-aspect-ratio: 1/1) {
+  :root { --board: min(calc(100dvh - 48px), calc(100vw - 420px)); }
+  .title { font-size: 48px; }
+  .rules { margin-bottom: 14px; font-size: 15px; }
+  .rules + .rules { margin-top: -6px; }
+  .picker span { padding-block: 6px; }
+  .levels button { height: 40px; }
+  .setup .actions, .play .actions, .play .actions.stay { margin-top: 10px; }
+  .status { min-height: 74px; }
+  .status-main { font-size: 23px; }
+  .facts { margin-top: 8px; }
+  .facts div { padding: 2px 0; }
+  .choices { margin-top: 8px; }
+  .choices button { padding-block: 5px; }
+  .players { margin-top: 10px; }
+  .players li { padding-block: 5px; }
+}
+
+/* ---------- Phones held sideways ---------- */
+
+@media (max-height: 479px) and (min-aspect-ratio: 1/1) {
+  :root { --board: min(calc(100svh - 28px), calc(100vw - 340px)); }
+  .game { grid-template-columns: 280px var(--board); column-gap: 28px; row-gap: 8px; align-content: start; padding-block: 14px; }
+  .title { font-size: 30px; }
+  .title > span { display: inline; }
+  .play { align-self: start; }
+  .status { min-height: 56px; }
+  .choices { flex-direction: row; flex-wrap: wrap; gap: 4px; }
+  .choices button { margin: 0; padding: 7px 11px; }
+  .actions { column-gap: 12px; }
+  .primary { padding: 10px 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .face, .face.bite { animation: none; }
+}

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#27477f">
+<title>Games</title>
+<meta name="description" content="Seven small games to play in your browser.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Games">
+<meta property="og:description" content="Seven small games to play in your browser.">
+<meta property="og:url" content="https://thushartg.github.io/games/all/">
+<meta property="og:image" content="https://thushartg.github.io/games/all/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../assets/sharadi.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..800&display=swap">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+  .all {
+    min-height: 100dvh;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(3, minmax(210px, 1fr));
+    grid-template-areas:
+      "pole pole you  bluff"
+      "pole pole side side"
+      "past shed beat beat";
+  }
+  .all h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .all a { position: relative; overflow: hidden; padding: clamp(18px, 2.1vw, 34px); color: #fff; text-decoration: none; }
+  .all h2 { position: relative; margin: 0; font-size: clamp(27px, 2.5vw, 40px); font-weight: 700; line-height: 1; letter-spacing: -.02em; }
+  .all p { position: relative; margin-top: 8px; max-width: 21ch; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.35; text-wrap: balance; }
+  .all svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .all a:hover h2, .all a:focus-visible h2 { text-decoration: underline; text-decoration-thickness: .08em; text-underline-offset: .14em; }
+  .all a:focus-visible { outline: 4px solid #fff; outline-offset: -10px; border-radius: 16px; }
+  .sharadi-bands { stroke-width: 90; stroke-dasharray: 13 34; }
+
+  .pole { grid-area: pole; background: #27477f; }
+  .pole h2 { font-size: clamp(38px, 6vw, 96px); line-height: .94; }
+  .pole h2 span { display: block; }
+  .pole p { font-size: clamp(17px, 1.6vw, 24px); margin-top: 16px; }
+  .you { grid-area: you; background: #dfe7f5; }
+  .all .you { color: #211f47; }
+  .you p { max-width: 19ch; }
+  @media (max-width: 1199px) { .you p { max-width: 13ch; } }
+  .bluff { grid-area: bluff; background: #d42c58; }
+  .side { grid-area: side; background: #1c3768; }
+  .past { grid-area: past; background: #3a1d4d; }
+  .shed { grid-area: shed; background: #0f5c4d; }
+  .beat { grid-area: beat; background: #ffcf33; }
+  .all .beat { color: #20232f; }
+  .all .you:focus-visible, .all .beat:focus-visible { outline-color: #20232f; }
+
+  @media (max-width: 860px) {
+    .all { display: block; }
+    .all a { display: block; min-height: 186px; padding: 22px 20px; }
+    .all .pole { min-height: 330px; }
+    .all h2 { font-size: 30px; }
+    .all .pole h2 { font-size: 50px; }
+    .all p { max-width: 17ch; }
+    .all .you p { max-width: 20ch; }
+    .all .side p { max-width: 24ch; }
+  }
+  @media (min-width: 520px) and (max-width: 860px) { .all .side p { max-width: none; } }
+</style>
+</head>
+<body>
+<main class="all">
+  <h1>Games</h1>
+  <a class="pole" href="../index.html"><svg id="pole" viewBox="0 0 800 700" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"></svg><h2><span>Sharadi</span> <span>and Pole</span></h2><p>Snakes and Ladders, with one very unimpressed snake.</p></a>
+  <a class="you" href="../you-are-sharadi/index.html"><svg id="you" viewBox="0 0 400 300" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"></svg><h2>You Are Sharadi</h2><p>They want to reach 100. You’re the snake.</p></a>
+  <a class="bluff" href="../bluff-and-pole/index.html"><svg id="bluff" viewBox="0 0 400 300" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"></svg><h2>Bluff and Pole</h2><p>Roll in secret. Say any number.</p></a>
+  <a class="side" href="../side-eye/index.html"><svg id="side" viewBox="0 0 800 300" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"></svg><h2>Side-Eye</h2><p>Sneak past while Sharadi looks elsewhere.</p></a>
+  <a class="past" href="../past-me/index.html"><svg id="past" viewBox="0 0 400 300" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"></svg><h2>Past Me</h2><p>Everywhere you’ve been turns into wall.</p></a>
+  <a class="shed" href="../shed/index.html"><svg id="shed" viewBox="0 0 400 300" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"></svg><h2>Shed</h2><p>Snake, but you shrink.</p></a>
+  <a class="beat" href="../traffic-beat/index.html"><svg id="beat" viewBox="0 0 800 300" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"></svg><h2>Traffic Beat</h2><p>Cars only move when you tap.</p></a>
+</main>
+<script src="../shared/kit.js"></script>
+<script>
+(() => {
+  'use strict';
+  const { $, svg, hang, sharadi, pole, token, person, die, COLOURS } = Kit;
+  const snake = (el, from, to, height, sway) => sharadi(svg('g', {}, el), svg('g', {}, el), { height, half: height * .165 }).draw(hang(from, to, sway));
+
+  pole($('pole'), { x: 480, y: 660 }, { x: 480, y: 330 }, 2);
+  snake($('pole'), { x: 660, y: 200 }, { x: 640, y: 690 }, 300, 50);
+
+  snake($('you'), { x: 338, y: 146 }, { x: 338, y: 340 }, 122, 18);
+  [[70, 246], [146, 246], [222, 246]].forEach(([x, y], i) => token($('you'), i + 1, COLOURS[i], 29).at(x, y));
+
+  die(svg('svg', { x: 214, y: 122, width: 148, height: 148, overflow: 'visible' }, $('bluff')));
+  $('bluff').firstChild.style.rotate = '-9deg';
+  $('bluff').firstChild.style.transformOrigin = '288px 196px';
+
+  svg('rect', { x: -2000, y: 168, width: 2650, height: 96, fill: '#ffc21f' }, $('side'));
+  person($('side'), '#8f9fc0', 36).at(420, 216);
+  snake($('side'), { x: 712, y: 196 }, { x: 712, y: 430 }, 176, 14);
+
+  const maze = [['#5e2c7d', 'M70 330V250H250'], ['#9c388d', 'M250 250V190H370'], ['#d85087', 'M370 190V262H316V330']];
+  for (const [stroke, d] of maze) svg('path', { d, stroke, fill: 'none', 'stroke-width': 46, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, $('past'));
+  person($('past'), '#ff6b4a', 25).at(178, 188);
+
+  svg('path', { d: 'M40 330V244H200V170H352V244H282V330', stroke: '#e9f6f0', fill: 'none', 'stroke-width': 44, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, $('shed'));
+  svg('circle', { cx: 120, cy: 180, r: 17, fill: '#ff8a66' }, $('shed'));
+
+  const road = { fill: '#363a46' };
+  svg('rect', { x: -2000, y: 176, width: 2900, height: 84, ...road }, $('beat'));
+  svg('rect', { x: 560, y: -400, width: 84, height: 800, ...road }, $('beat'));
+  [[430, 218, 0, '#e5383b', 1], [250, 218, 0, '#2f6bff', 2], [602, 84, 90, '#14a05a', 3]].forEach(([x, y, turn, fill, stripes]) => {
+    const car = svg('g', { transform: `translate(${x} ${y}) rotate(${turn})` }, $('beat'));
+    svg('rect', { x: -42, y: -28, width: 84, height: 56, rx: 16, fill }, car);
+    svg('rect', { x: 14, y: -20, width: 14, height: 40, rx: 5, fill: 'rgba(20, 24, 40, .45)' }, car);
+    for (let i = 0; i < stripes; i++) svg('rect', { x: -31 + i * 13, y: -18, width: 6, height: 36, rx: 3, fill: '#fff' }, car);
+  });
+})();
+</script>
+</body>
+</html>

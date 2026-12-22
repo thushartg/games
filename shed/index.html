@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f5c4d">
+<title>Shed</title>
+<meta name="description" content="Snake backwards. You start enormous, and every meal makes you smaller.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shed">
+<meta property="og:description" content="You start enormous. Every meal makes you smaller. Get down to a dot.">
+<meta property="og:url" content="https://thushartg.github.io/games/shed/">
+<meta property="og:image" content="https://thushartg.github.io/games/shed/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f5c4d'/%3E%3Cpath d='M8 22V12h9v8h8V9' fill='none' stroke='%23e8f6f0' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..800&display=swap">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+  :root {
+    --peek: -9%;
+    --page: #0f5c4d; --page-deep: #0a4338; --soft: #aed8ca;
+    --accent: #ff8a66; --accent-hover: #ff9c7d; --on-accent: #0a2f27;
+    --tile: #e9f6f0; --tile-alt: #dcefe6; --ink: #0a3a30; --skin: #6db39f;
+  }
+  .snake path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .snake .rest { stroke: var(--skin); }
+  .snake .keep { stroke: var(--ink); }
+  .snake .dot { fill: var(--ink); }
+  .skin path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .skin .hide { stroke: var(--skin); }
+  .skin .scales { stroke: var(--tile); stroke-dasharray: 5 14; opacity: .75; }
+  .skin { animation: settle .35s ease-out; }
+  .food { fill: #ff6b4a; transform-box: fill-box; transform-origin: center; animation: pulse 1s ease-in-out infinite alternate; }
+  .crashed .keep, .crashed .rest { stroke: #d8432a; }
+  .crashed .dot { fill: #d8432a; }
+  .status-main { font-variant-numeric: tabular-nums; }
+  @keyframes pulse { from { scale: .88; } to { scale: 1.08; } }
+  @keyframes settle { from { opacity: .3; } }
+  @media (prefers-reduced-motion: reduce) { .food, .skin { animation: none; } }
+</style>
+</head>
+<body>
+<main class="game" data-view="setup">
+  <h1 class="title"><span>Shed</span></h1>
+
+  <div class="board">
+    <svg id="board" viewBox="0 0 1000 1000" role="img" aria-label="A board filled with one enormous snake.">
+      <g id="floor"></g>
+      <g id="skins"></g>
+      <g id="food"></g>
+      <g id="snake" class="snake"></g>
+      <g id="burst"></g>
+    </svg>
+  </div>
+
+  <form class="setup" id="setup">
+    <p class="rules">It’s Snake, but you start enormous. Every meal makes you shorter, and the skin you shed stays behind as wall.</p>
+    <p class="rules">The pale end of your tail is what comes off next, so mind where it is when you eat. Shrink to a single dot to win.</p>
+    <fieldset class="picker">
+      <legend>How fast?</legend>
+      <label><input type="radio" name="speed" value="slow"><span>Slow</span></label>
+      <label><input type="radio" name="speed" value="normal" checked><span>Normal</span></label>
+      <label><input type="radio" name="speed" value="fast"><span>Fast</span></label>
+    </fieldset>
+    <div class="actions">
+      <button class="primary" type="submit">Start game</button>
+      <a class="quiet" href="../all/index.html">All games</a>
+    </div>
+  </form>
+
+  <section class="play" aria-label="Game controls">
+    <div class="status" role="status" aria-live="polite">
+      <p class="status-main" id="status-main"></p>
+      <p class="status-sub" id="status-sub"></p>
+    </div>
+    <dl class="facts">
+      <div><dt>Time</dt><dd id="time"></dd></div>
+      <div><dt>Your best</dt><dd id="best"></dd></div>
+    </dl>
+    <div class="actions stay">
+      <button class="primary" type="button" id="again" hidden>Try again</button>
+      <button class="second" type="button" id="pause">Pause</button>
+      <button class="quiet" type="button" id="new-game">New game</button>
+      <button class="quiet" type="button" id="sound">Sound on</button>
+    </div>
+  </section>
+</main>
+<script src="../shared/kit.js"></script>
+<script src="rules.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

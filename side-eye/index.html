@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#27477f">
+<title>Side-Eye</title>
+<meta name="description" content="Sneak across the room while Sharadi’s gaze sweeps over it. Anything Sharadi looks at freezes.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Side-Eye">
+<meta property="og:description" content="Whatever Sharadi looks at freezes. Including you.">
+<meta property="og:url" content="https://thushartg.github.io/games/side-eye/">
+<meta property="og:image" content="https://thushartg.github.io/games/side-eye/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../assets/sharadi.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..800&display=swap">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+  .beam { fill: var(--accent); opacity: .5; }
+  .next { fill: none; stroke: var(--pole-shade); stroke-width: 4; stroke-dasharray: 12 11; stroke-linecap: round; }
+  .pillar { fill: var(--page-deep); }
+  .track { fill: none; stroke: #b4c1dd; stroke-width: 9; stroke-linecap: round; }
+  .saw path { fill: #67738f; }
+  .saw .hub { fill: var(--tile); }
+  .blade { animation: spin 1.1s linear infinite; }
+  .frozen .blade { animation-play-state: paused; }
+  .frozen path { fill: #9a8a55; }
+  .person.frozen .person-body { fill: #8f9fc0; }
+  .whistle { fill: none; stroke: var(--ink); stroke-width: 6; }
+  .sharadi-bands { stroke-width: 80; stroke-dasharray: 11 30; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .blade { animation: none; } }
+  [data-view="setup"] .board { display: grid; align-content: end; } /* phones show a strip of the room: its bottom, where you start */
+</style>
+</head>
+<body>
+<main class="game" data-view="setup">
+  <h1 class="title"><span>Side-Eye</span></h1>
+
+  <div class="board">
+    <svg id="board" viewBox="0 0 1000 1000" role="img" aria-label="A room seen from above, with pillars, saws and a door. Sharadi looks in from the right.">
+      <clipPath id="edge"><rect y="-60" width="1010" height="1060"/></clipPath>
+      <g id="floor"></g>
+      <g id="light"></g>
+      <g id="things"></g>
+      <g id="saws"></g>
+      <g id="me"></g>
+      <g clip-path="url(#edge)"><g id="bodies"></g><g id="heads"></g></g>
+      <g id="burst"></g>
+    </svg>
+  </div>
+
+  <div class="setup">
+    <p class="rules">Get to the door. Sharadi stares along one row at a time, and whatever gets looked at freezes. That goes for the saws, and it goes for you.</p>
+    <p class="rules">Nothing moves until you do. Use the arrow keys, swipe or tap.</p>
+    <div class="levels" id="levels" role="group" aria-label="Rooms"></div>
+    <div class="actions">
+      <button class="primary" type="button" id="start"></button>
+      <a class="quiet" href="../all/index.html">All games</a>
+    </div>
+  </div>
+
+  <section class="play" aria-label="Game controls">
+    <div class="status" role="status" aria-live="polite">
+      <p class="status-main" id="status-main"></p>
+      <p class="status-sub" id="status-sub"></p>
+    </div>
+    <div class="actions stay">
+      <button class="primary" type="button" id="next" hidden>Next room</button>
+      <button class="primary" type="button" id="psst">Psst!</button>
+      <button class="second" type="button" id="wait">Wait</button>
+    </div>
+    <div class="actions">
+      <button class="quiet" type="button" id="undo">Undo</button>
+      <button class="quiet" type="button" id="again">Start again</button>
+      <button class="quiet" type="button" id="rooms">Rooms</button>
+      <button class="quiet" type="button" id="sound">Sound on</button>
+    </div>
+  </section>
+</main>
+<script src="../shared/kit.js"></script>
+<script src="rules.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

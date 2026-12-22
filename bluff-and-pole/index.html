@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#27477f">
+<title>Bluff and Pole</title>
+<meta name="description" content="Roll in secret, claim any number and hope nobody calls your bluff.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bluff and Pole">
+<meta property="og:description" content="Roll in secret. Say any number. Hope nobody calls your bluff.">
+<meta property="og:url" content="https://thushartg.github.io/games/bluff-and-pole/">
+<meta property="og:image" content="https://thushartg.github.io/games/bluff-and-pole/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../assets/sharadi.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..800&display=swap">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+  :root { --peek: 3%; }
+  .cell-num { font-size: 32px; }
+  .cell-last-num { font-size: 62px; }
+  .sharadi-bands { stroke-width: 90; stroke-dasharray: 13 34; }
+
+  .turn { display: flex; gap: 18px; align-items: flex-start; }
+  .turn .status { min-height: 112px; }
+  .turn .die { flex: none; width: 64px; height: 64px; }
+  .die.rolling { animation: rattle .12s linear infinite alternate; }
+  @keyframes rattle { from { transform: rotate(-9deg) translateY(-3px); } to { transform: rotate(9deg) translateY(3px); } }
+
+  .claims { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 4px; }
+  .claims button {
+    border: 0; border-radius: 14px; padding: 9px 4px 10px; cursor: pointer; line-height: 1.2;
+    background: var(--page-deep); color: var(--soft); font-size: 15px;
+  }
+  .claims b { display: block; color: var(--text); font-size: 26px; font-weight: 700; }
+  .claims button:hover { box-shadow: inset 0 0 0 2px var(--soft); }
+  .claims .rolled { box-shadow: inset 0 0 0 3px var(--accent); }
+  .answers { margin-top: 4px; }
+  .answers .second { flex: none; }
+
+  @media (max-aspect-ratio: 1/1), (max-width: 760px) and (min-height: 480px) {
+    .turn .status { min-height: 78px; }
+    .claims { grid-template-columns: repeat(6, 1fr); gap: 5px; }
+    .claims button { font-size: 13px; padding: 7px 0 8px; }
+    .claims b { font-size: 22px; }
+    .play .answers { order: 0; }
+    .play .answers:empty { display: none; }
+  }
+  @media (max-height: 720px) and (min-width: 761px) and (min-aspect-ratio: 1/1), (max-height: 479px) and (min-aspect-ratio: 1/1) {
+    .turn .status { min-height: 92px; }
+    .claims button { padding: 5px 4px 6px; }
+    .claims b { font-size: 21px; }
+  }
+</style>
+</head>
+<body>
+<main class="game" data-view="setup">
+  <h1 class="title" aria-label="Bluff and Pole"><span aria-hidden="true">Bluff</span> <span aria-hidden="true">and Po<i class="title-pole">l</i>e</span></h1>
+
+  <div class="board">
+    <svg id="board" viewBox="0 0 1000 1000" role="img" aria-label="A board numbered from 1 to 36, with three poles to climb and three Sharadis to avoid.">
+      <clipPath id="edge"><rect width="1000" height="1000"/></clipPath>
+      <g id="cells"></g>
+      <g id="poles"></g>
+      <g id="bodies"></g>
+      <g id="heads"></g>
+      <g clip-path="url(#edge)"><g id="grab-body"></g><g id="grab-head"></g></g>
+      <g id="tokens"></g>
+      <g id="burst"></g>
+    </svg>
+  </div>
+
+  <form class="setup" id="setup">
+    <p class="rules">Roll where nobody can see, then say any number you like. If nobody calls your bluff, you move that far.</p>
+    <p class="rules">Caught in a lie, you get dragged down a row. But if you were honest, whoever called you gets dragged down instead. First to 36 wins.</p>
+    <fieldset class="picker">
+      <legend>Who’s playing?</legend>
+      <label><input type="radio" name="players" value="1" checked><span>Me and the computer</span></label>
+      <label><input type="radio" name="players" value="2"><span>2 people</span></label>
+      <label><input type="radio" name="players" value="3"><span>3 people</span></label>
+      <label><input type="radio" name="players" value="4"><span>4 people</span></label>
+    </fieldset>
+    <div class="actions">
+      <button class="primary" type="submit">Start game</button>
+      <button class="quiet" type="button" id="resume" hidden>Keep playing</button>
+      <a class="quiet" href="../all/index.html">All games</a>
+    </div>
+  </form>
+
+  <section class="play" aria-label="Game controls">
+    <div class="turn">
+      <svg class="die" id="die" role="img" aria-label="A hidden die"></svg>
+      <div class="status" role="status" aria-live="polite">
+        <p class="status-main" id="status-main"></p>
+        <p class="status-sub" id="status-sub"></p>
+      </div>
+    </div>
+    <div class="claims" id="claims" hidden></div>
+    <div class="actions stay answers" id="answers"></div>
+    <ol class="players" id="players"></ol>
+    <div class="actions">
+      <button class="quiet" type="button" id="new-game">New game</button>
+      <button class="quiet" type="button" id="sound">Sound on</button>
+    </div>
+  </section>
+</main>
+<script src="../shared/kit.js"></script>
+<script src="rules.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
